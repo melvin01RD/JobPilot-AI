@@ -1,0 +1,3 @@
+﻿# Distribucion de la Skill
+
+Estado BLOCKED: el gate de Core y adaptador aun no obtuvo GO; no se genero ni publico una Skill comercial. Una futura distribucion debe generarse desde una lista explicita que excluya codigo historico, patch, reportes, node_modules, credenciales, archivos locales y datos reales. Segun la documentacion oficial, cada script debe poder ejecutarse de forma independiente desde un archivo temporal. Una futura prueba aislada debe copiar solo el script generado, ejecutar JSON sintetico sin red, comparar resultados con el adaptador y medir tamano y reproducibilidad. Esto no equivale a una aprobacion real de Agensi.

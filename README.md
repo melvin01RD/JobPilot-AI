@@ -33,3 +33,11 @@ Foundation prototype, version 0.1.0. It does not automate applications, access L
 ## Roadmap
 
 See docs/ROADMAP.md.
+
+## Phase 01.1.C (local work in progress)
+
+The local versioned shortlist adapter extracts bounded, conservative requirement evidence and preserves unknown eligibility for review. The Core now evaluates filters before reserving an identity and prefers eligible duplicates. Contract and identity limitations remain under review; the product is not ready for commercial release. See docs/ADAPTER_CONTRACT.md and docs/PHASE_01_1_C_CERTIFICATION.md.
+
+## Phase 01.1.D (local, not certified)
+
+The adapter now checks bounded UTF-8 JSON, accepts a partial synthetic candidate profile and combines several explicit filters. Identity contradictions are reported for human review. Limits, incomplete schema/profile coverage, identity edge cases and platform packaging remain under review; see docs/PHASE_01_1_D_CERTIFICATION.md.

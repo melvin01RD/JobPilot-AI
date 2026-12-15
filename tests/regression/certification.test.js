@@ -353,8 +353,8 @@ const cases = [
         run([
           { ...j, url: 'https://example.org/a?utm_source=x' },
           { ...j, providerId: '2', url: 'https://example.org/a?gclid=y' },
-        ]).stats.duplicates,
-      ).toBe(1),
+        ]).pending.map((x) => x.index),
+      ).toEqual([0, 1]),
   ],
   [
     '048 deterministic results',

@@ -1,5 +1,5 @@
 const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const text = (v) => typeof v === 'string' && !!v.trim() && v.length <= 10000;
+const text = (v) => typeof v === 'string' && !!v.trim() && v.length <= 20000;
 const skills = (v) => Array.isArray(v) && v.length <= 500 && v.every(text);
 /** @typedef {{title:string, location:string, skills:string[]}} Candidate */
 /** @typedef {{title:string, company:string, skills:string[], provider?:string, providerId?:string, url?:string, eligibility?:'eligible'|'restricted'|'unknown'}} Job */

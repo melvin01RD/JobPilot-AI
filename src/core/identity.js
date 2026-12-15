@@ -13,10 +13,7 @@ export function identityKeys(job) {
   if (job.provider && job.providerId)
     keys.push(
       'provider:' +
-        JSON.stringify([
-          normalizeText(job.provider),
-          normalizeText(job.providerId),
-        ]),
+        JSON.stringify([normalizeText(job.provider), job.providerId.trim()]),
     );
   if (job.url) keys.push('url:' + canonicalUrl(job.url));
   return keys;

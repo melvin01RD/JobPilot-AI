@@ -39,7 +39,7 @@ it('DIFF-45 historical 500 job limit and core supports 501', () => {
   expect(r.stats.received).toBe(501);
   expect(r.ranked).toHaveLength(501);
 });
-it('DIFF-46 filtered first duplicate blocks a later qualifying job in Core', () => {
+it('DIFF-46 filtered first duplicate no longer blocks a later qualifying job in Core', () => {
   const jobs = [
     {
       ...job,
@@ -69,9 +69,6 @@ it('DIFF-46 filtered first duplicate blocks a later qualifying job in Core', () 
     })),
     { titles: ['QA'] },
   );
-  expect(current.ranked).toEqual([]);
-  expect(current.excluded).toEqual([
-    { index: 0, reasons: ['title'] },
-    { index: 1, reasons: ['duplicate'] },
-  ]);
+  expect(current.ranked.map((x) => x.index)).toEqual([1]);
+  expect(current.excluded).toEqual([{ index: 0, reasons: ['title'] }]);
 });
