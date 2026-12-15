@@ -14,14 +14,14 @@ export const LIMITS = Object.freeze({
   outputBytes: 5242880,
 });
 /** Validate a JSON-compatible value without invoking accessors; then measure serialized UTF-8 bytes. */
-export function inspectPayload(root) {
+export function inspectPayload(root, limits = LIMITS) {
   const active = new WeakSet();
   let estimate = 0;
   const walk = (value, depth) => {
-    if (depth > LIMITS.depth) return 'INVALID_JSON';
+    if (depth > limits.depth) return 'INVALID_JSON';
     if (typeof value === 'string') {
       estimate += Buffer.byteLength(value, 'utf8');
-      return estimate > LIMITS.payloadBytes ? 'PAYLOAD_TOO_LARGE' : null;
+      return estimate > limits.payloadBytes ? 'PAYLOAD_TOO_LARGE' : null;
     }
     if (typeof value === 'number' && !Number.isFinite(value))
       return 'INVALID_JSON';
@@ -50,7 +50,7 @@ export function inspectPayload(root) {
         return 'INVALID_JSON';
       if (!descriptor.enumerable) continue;
       estimate += Buffer.byteLength(key, 'utf8');
-      if (estimate > LIMITS.payloadBytes) return 'PAYLOAD_TOO_LARGE';
+      if (estimate > limits.payloadBytes) return 'PAYLOAD_TOO_LARGE';
       const invalid = walk(descriptor.value, depth + 1);
       if (invalid) return invalid;
     }
@@ -60,7 +60,7 @@ export function inspectPayload(root) {
   try {
     const invalid = walk(root, 0);
     if (invalid) return invalid;
-    return Buffer.byteLength(JSON.stringify(root), 'utf8') > LIMITS.payloadBytes
+    return Buffer.byteLength(JSON.stringify(root), 'utf8') > limits.payloadBytes
       ? 'PAYLOAD_TOO_LARGE'
       : null;
   } catch {

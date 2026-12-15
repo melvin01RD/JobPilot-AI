@@ -13,3 +13,7 @@ Los puntos parciales y bloqueados, incluidos los riesgos de identidad e historia
 ## Fase 01.1.D
 
 Las nuevas pruebas de identidad, limites y contratos estan trazadas en PHASE_01_1_D_TESTS.md y P0_RESOLUTION_MATRIX.md. Los datos exactos y aserciones estan en tests/regression/phase-d-identity.test.js, tests/acceptance/phase-d-limits.test.js, tests/acceptance/phase-d-boundaries.test.js y tests/unit/phase-d-defensive.test.js. El informe JSON esta en la cache local ignorada .npm/phase-d-results.json y debe regenerarse para auditoria independiente.
+
+## Fase 01.1.D.1
+
+Las pruebas de cadenas y ciclos estan en `tests/regression/phase-d1-identity.test.js`; las de limites inyectados y perfil en `tests/acceptance/phase-d1-configuration.test.js` y `tests/acceptance/phase-d1-profile.test.js`. El estado parcial y los escenarios aun no cerrados figuran en `PHASE_01_1_D_1_CERTIFICATION.md`.

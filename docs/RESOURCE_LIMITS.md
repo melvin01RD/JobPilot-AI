@@ -1,6 +1,6 @@
 ﻿# Limites de recursos 01.1.D
 
-Fuente de configuracion actual: src/adapters/qa-job-shortlist/limits.js. Son decisiones de producto, no limites oficiales de Agensi. Las constantes estan centralizadas pero todavia no admiten configuracion por solicitud.
+Fuente de configuracion actual: src/adapters/qa-job-shortlist/limits.js. Son decisiones de producto, no limites oficiales de Agensi. El segundo argumento confiable de `adaptShortlist(input, configuracion)` permite reducir las constantes por llamada. Cada valor debe ser un entero positivo que no supere su valor predeterminado; claves desconocidas y accesores se rechazan con `INVALID_CONFIGURATION`. La configuracion se copia y congela para la llamada, y nunca se obtiene del payload de vacantes. Si se reduce `results`, el limite predeterminado se ajusta a ese maximo.
 
 | Recurso                         |                              Limite |
 | ------------------------------- | ----------------------------------: |

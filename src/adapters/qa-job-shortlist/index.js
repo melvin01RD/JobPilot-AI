@@ -11,14 +11,16 @@ const error = (code, message, field, index) => ({
   field,
   ...(index === undefined ? {} : { index }),
 });
-const strings = (x) =>
+const boundedStrings = (x, limits) =>
   Array.isArray(x) &&
-  x.length <= LIMITS.terms &&
-  x.every((v) => typeof v === 'string' && v.trim() && v.length <= 160);
-function url(value) {
+  x.length <= limits.terms &&
+  x.every(
+    (v) => typeof v === 'string' && v.trim() && v.length <= limits.termLength,
+  );
+function boundedUrl(value, limits) {
   if (
     typeof value !== 'string' ||
-    value.length > LIMITS.url ||
+    value.length > limits.url ||
     /\s/u.test(value)
   )
     throw new Error('invalid URL');
@@ -38,27 +40,51 @@ const skillName = (name) => {
   );
 };
 /** Version 1 local adapter. Input is data only. Returns errors instead of stack traces. */
-export function adaptShortlist(input) {
+export function adaptShortlist(input, configuration = {}) {
+  if (
+    !object(configuration) ||
+    inspectPayload(configuration) ||
+    Object.entries(configuration).some(
+      ([key, value]) =>
+        !Object.hasOwn(LIMITS, key) ||
+        !Number.isSafeInteger(value) ||
+        value < 1 ||
+        value > LIMITS[key],
+    )
+  )
+    return {
+      version: '1',
+      errors: [
+        error(
+          'INVALID_CONFIGURATION',
+          'Invalid trusted limits',
+          'configuration',
+        ),
+      ],
+    };
+  const limits = Object.freeze({ ...LIMITS, ...configuration });
+  const strings = (value) => boundedStrings(value, limits);
+  const url = (value) => boundedUrl(value, limits);
   if (object(input)) {
     const jobsDescriptor = Object.getOwnPropertyDescriptor(input, 'jobs');
     if (
       jobsDescriptor &&
       'value' in jobsDescriptor &&
       Array.isArray(jobsDescriptor.value) &&
-      jobsDescriptor.value.length > LIMITS.jobs
+      jobsDescriptor.value.length > limits.jobs
     )
       return {
         version: '1',
         errors: [
           error(
             'INVALID_JOBS',
-            'jobs must contain at most 500 records',
+            `jobs must contain at most ${limits.jobs} records`,
             'jobs',
           ),
         ],
       };
   }
-  const payloadIssue = inspectPayload(input);
+  const payloadIssue = inspectPayload(input, limits);
   if (payloadIssue)
     return {
       version: '1',
@@ -76,6 +102,25 @@ export function adaptShortlist(input) {
       error('INVALID_PROFILE', 'profile must be an object', 'profile'),
     );
   const safeProfile = object(profile) ? profile : {};
+  const validHistoryEntry = (entry) => {
+    if (typeof entry === 'string') {
+      if (!entry.trim()) return false;
+      if (!/^https:/iu.test(entry)) return true;
+      try {
+        url(entry);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    return (
+      object(entry) &&
+      typeof entry.source === 'string' &&
+      !!entry.source.trim() &&
+      (typeof entry.jobId === 'string' || Number.isSafeInteger(entry.jobId)) &&
+      !!String(entry.jobId).trim()
+    );
+  };
   const profileArrays = [
     'confirmedSkills',
     'targetSkills',
@@ -89,24 +134,55 @@ export function adaptShortlist(input) {
     if (
       safeProfile[field] !== undefined &&
       (!Array.isArray(safeProfile[field]) ||
-        safeProfile[field].length > LIMITS.skills ||
+        safeProfile[field].length > limits.skills ||
         !safeProfile[field].every(
           (v) =>
-            typeof v === 'string' && v.trim() && v.length <= LIMITS.termLength,
+            typeof v === 'string' && v.trim() && v.length <= limits.termLength,
         ))
     )
       errors.push(
         error('INVALID_PROFILE', 'Invalid profile field', 'profile.' + field),
       );
-  for (const field of ['countryOfWork', 'seniority', 'outputLanguage'])
+  for (const field of [
+    'countryOfWork',
+    'seniority',
+    'experience',
+    'outputLanguage',
+  ])
     if (
       safeProfile[field] !== undefined &&
       (typeof safeProfile[field] !== 'string' ||
-        safeProfile[field].length > LIMITS.termLength)
+        safeProfile[field].length > limits.termLength)
     )
       errors.push(
         error('INVALID_PROFILE', 'Invalid profile field', 'profile.' + field),
       );
+  if (
+    Array.isArray(safeProfile.workModalities) &&
+    !safeProfile.workModalities.every((value) =>
+      ['remote', 'hybrid', 'onsite', 'unknown'].includes(value),
+    )
+  )
+    errors.push(
+      error(
+        'INVALID_PROFILE',
+        'Invalid profile field',
+        'profile.workModalities',
+      ),
+    );
+  if (
+    safeProfile.applicationHistory !== undefined &&
+    (!Array.isArray(safeProfile.applicationHistory) ||
+      safeProfile.applicationHistory.length > limits.history ||
+      !safeProfile.applicationHistory.every(validHistoryEntry))
+  )
+    errors.push(
+      error(
+        'INVALID_PROFILE',
+        'Invalid profile field',
+        'profile.applicationHistory',
+      ),
+    );
   const keywords = input.keywords ?? safeProfile.targetTitles;
   const titles = input.titles ?? [];
   const modalities = input.modalities ?? safeProfile.workModalities ?? [];
@@ -136,9 +212,13 @@ export function adaptShortlist(input) {
         'modalities',
       ),
     );
-  if (!Array.isArray(input.jobs) || input.jobs.length > LIMITS.jobs)
+  if (!Array.isArray(input.jobs) || input.jobs.length > limits.jobs)
     errors.push(
-      error('INVALID_JOBS', 'jobs must contain at most 500 records', 'jobs'),
+      error(
+        'INVALID_JOBS',
+        `jobs must contain at most ${limits.jobs} records`,
+        'jobs',
+      ),
     );
   if (!strings(keywords) || !keywords.length)
     errors.push(
@@ -147,18 +227,18 @@ export function adaptShortlist(input) {
   const skills = input.skills ?? safeProfile.confirmedSkills ?? [],
     exclude = input.exclude ?? safeProfile.exclusions ?? [],
     applied = input.applied ?? safeProfile.applicationHistory ?? [],
-    limit = input.limit ?? 10;
+    limit = input.limit ?? Math.min(10, limits.results);
   if (
     !Array.isArray(skills) ||
-    skills.length > LIMITS.skills ||
+    skills.length > limits.skills ||
     !skills.every(
-      (v) => typeof v === 'string' && v.trim() && v.length <= LIMITS.termLength,
+      (v) => typeof v === 'string' && v.trim() && v.length <= limits.termLength,
     )
   )
     errors.push(
       error(
         'INVALID_SKILLS',
-        'skills must be a list of at most 200 labels',
+        `skills must be a list of at most ${limits.skills} labels`,
         'skills',
       ),
     );
@@ -166,21 +246,25 @@ export function adaptShortlist(input) {
     errors.push(
       error(
         'INVALID_EXCLUDE',
-        'exclude must be a list of at most 50 labels',
+        `exclude must be a list of at most ${limits.terms} labels`,
         'exclude',
       ),
     );
-  if (!Array.isArray(applied) || applied.length > LIMITS.history)
+  if (!Array.isArray(applied) || applied.length > limits.history)
     errors.push(
       error(
         'INVALID_HISTORY',
-        'applied must be an array with at most 10000 entries',
+        `applied must be an array with at most ${limits.history} entries`,
         'applied',
       ),
     );
-  if (!Number.isInteger(limit) || limit < 1 || limit > LIMITS.results)
+  if (!Number.isInteger(limit) || limit < 1 || limit > limits.results)
     errors.push(
-      error('INVALID_LIMIT', 'limit must be between 1 and 50', 'limit'),
+      error(
+        'INVALID_LIMIT',
+        `limit must be between 1 and ${limits.results}`,
+        'limit',
+      ),
     );
   if (input.remoteOnly !== undefined && typeof input.remoteOnly !== 'boolean')
     errors.push(
@@ -189,9 +273,9 @@ export function adaptShortlist(input) {
   const processedKeys = input.processedKeys ?? [];
   if (
     !Array.isArray(processedKeys) ||
-    processedKeys.length > LIMITS.history ||
+    processedKeys.length > limits.history ||
     !processedKeys.every(
-      (x) => typeof x === 'string' && x.length <= LIMITS.url && x.trim(),
+      (x) => typeof x === 'string' && x.length <= limits.url && x.trim(),
     )
   )
     errors.push(
@@ -268,13 +352,13 @@ export function adaptShortlist(input) {
     if (
       typeof j.title !== 'string' ||
       !j.title.trim() ||
-      j.title.length > LIMITS.title ||
+      j.title.length > limits.title ||
       typeof j.company !== 'string' ||
       !j.company.trim() ||
       j.company.length > 160 ||
       (j.description !== undefined &&
         (typeof j.description !== 'string' ||
-          j.description.length > LIMITS.description)) ||
+          j.description.length > limits.description)) ||
       (j.requirements !== undefined && !strings(j.requirements)) ||
       (j.location !== undefined &&
         (typeof j.location !== 'string' ||
@@ -473,7 +557,7 @@ export function adaptShortlist(input) {
     warnings,
     errors: [],
   };
-  if (Buffer.byteLength(JSON.stringify(response), 'utf8') > LIMITS.outputBytes)
+  if (Buffer.byteLength(JSON.stringify(response), 'utf8') > limits.outputBytes)
     return {
       version: '1',
       errors: [

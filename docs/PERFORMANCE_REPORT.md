@@ -66,3 +66,7 @@ Node 24.21.0 en el mismo equipo y proceso; snapshot de src en `.npm/phase-d-base
 | payload-bytes | 5243000 |            0.028 |        2.045 / 2.279 / 2.819 / 3.086 |          7981.0 % |                             4768 |          0 |
 
 La comprobacion de 501 vacantes se rechaza tempranamente. Para payloads grandes el porcentaje no compara funciones equivalentes: la version inicial no inspeccionaba bytes; la nueva los valida. En 100 vacantes del adaptador la mediana subio 17,2 %, sobre la senal de investigacion del 15 %. Una medicion separada de `inspectPayload` en 100 vacantes dio mediana 0,667 ms y p95 1,528 ms (30 muestras); contribuye tiempo, pero no demuestra causalidad completa. Repetir bajo carga controlada y estudiar coste de inspeccion/serializacion antes de fijar un umbral contractual.
+
+## Fase 01.1.D.1 — repeticion intermedia
+
+Con el mismo script y snapshot local, cinco calentamientos y 30 muestras alternadas dieron para 100 vacantes una mediana de 7,280 ms antes y 7,477 ms despues (+2,7 %), con p95 de 12,216 y 12,277 ms. Esta ejecucion precedio a la ultima validacion de perfil y no prueba el rendimiento final; una muestra no establece causalidad ni un umbral contractual. Los controles de seguridad permanecen activos.
