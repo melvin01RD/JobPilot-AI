@@ -1,0 +1,33 @@
+{
+  "name": "jobpilot-ai",
+  "version": "0.1.0",
+  "description": "Offline deterministic job matching for agent skills.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:regression": "vitest run tests/regression",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npm run lint && npm run format:check && npm run test:coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@vitest/coverage-v8": "^4.0.17",
+    "eslint": "^9.39.1",
+    "globals": "16.4.0",
+    "prettier": "^3.7.4",
+    "vitest": "^4.0.17"
+  }
+}
