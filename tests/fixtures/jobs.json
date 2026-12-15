@@ -1,0 +1,278 @@
+[
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 1",
+    "provider": "synthetic",
+    "providerId": "1",
+    "url": "https://example.com/jobs/1?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "unknown",
+    "skills": []
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 2",
+    "provider": "synthetic",
+    "providerId": "2",
+    "url": "https://example.com/jobs/2?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": ["Playwright"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 3",
+    "provider": "synthetic",
+    "providerId": "3",
+    "url": "https://example.com/jobs/3?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 4",
+    "provider": "synthetic",
+    "providerId": "4",
+    "url": "https://example.com/jobs/4?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript", "TypeScript"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 5",
+    "provider": "synthetic",
+    "providerId": "5",
+    "url": "https://example.com/jobs/5?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript", "TypeScript", "Selenium"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 6",
+    "provider": "synthetic",
+    "providerId": "6",
+    "url": "https://example.com/jobs/6?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "unknown",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 7",
+    "provider": "synthetic",
+    "providerId": "7",
+    "url": "https://example.com/jobs/7?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing",
+      "Postman"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 8",
+    "provider": "synthetic",
+    "providerId": "8",
+    "url": "https://example.com/jobs/8?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "restricted",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing",
+      "Postman",
+      "SQL"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 9",
+    "provider": "synthetic",
+    "providerId": "9",
+    "url": "https://example.com/jobs/9?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": []
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 10",
+    "provider": "synthetic",
+    "providerId": "10",
+    "url": "https://example.com/jobs/10?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": ["Playwright"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 11",
+    "provider": "synthetic",
+    "providerId": "11",
+    "url": "https://example.com/jobs/11?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "unknown",
+    "skills": ["Playwright", "JavaScript"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 12",
+    "provider": "synthetic",
+    "providerId": "12",
+    "url": "https://example.com/jobs/12?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript", "TypeScript"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 13",
+    "provider": "synthetic",
+    "providerId": "13",
+    "url": "https://example.com/jobs/13?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript", "TypeScript", "Selenium"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 14",
+    "provider": "synthetic",
+    "providerId": "14",
+    "url": "https://example.com/jobs/14?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 15",
+    "provider": "synthetic",
+    "providerId": "15",
+    "url": "https://example.com/jobs/15?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "restricted",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing",
+      "Postman"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 16",
+    "provider": "synthetic",
+    "providerId": "16",
+    "url": "https://example.com/jobs/16?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "unknown",
+    "skills": [
+      "Playwright",
+      "JavaScript",
+      "TypeScript",
+      "Selenium",
+      "API Testing",
+      "Postman",
+      "SQL"
+    ]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 17",
+    "provider": "synthetic",
+    "providerId": "17",
+    "url": "https://example.com/jobs/17?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": []
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 18",
+    "provider": "synthetic",
+    "providerId": "18",
+    "url": "https://example.com/jobs/18?utm_source=demo",
+    "modality": "remote",
+    "location": "Latin America",
+    "eligibility": "eligible",
+    "skills": ["Playwright"]
+  },
+  {
+    "title": "Sales Manager",
+    "company": "Synthetic Company 19",
+    "provider": "synthetic",
+    "providerId": "19",
+    "url": "https://example.com/jobs/19?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "eligible",
+    "skills": ["Playwright", "JavaScript"]
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 1",
+    "provider": "synthetic",
+    "providerId": "1",
+    "url": "https://example.com/jobs/1?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "unknown",
+    "skills": []
+  },
+  {
+    "title": "QA Automation Engineer",
+    "company": "Synthetic Company 21",
+    "provider": "synthetic",
+    "providerId": "21",
+    "url": "https://example.com/jobs/21?utm_source=demo",
+    "modality": "remote",
+    "location": "Dominican Republic",
+    "eligibility": "unknown",
+    "skills": ["Playwright", "JavaScript", "TypeScript", "Selenium"]
+  },
+  {
+    "title": "Incomplete"
+  }
+]

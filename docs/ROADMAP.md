@@ -1,0 +1,22 @@
+# Roadmap
+
+1. Project Foundation ? in progress
+2. JobPilot Core ? planned refinement
+3. QA Job Shortlist Integration ? planned
+4. Agent Skill Packaging ? planned
+5. Agensi Tools Integration ? evaluation planned
+6. AI Agent Compatibility Testing ? planned
+7. Security and QA Certification ? planned
+8. Commercial Validation ? planned
+9. Marketplace Launch ? planned
+10. Product Expansion ? planned
+
+| ID    | Feature                | Priority | Commercial value | Effort | Dependency | Status    |
+| ----- | ---------------------- | -------- | ---------------- | ------ | ---------- | --------- |
+| JP-01 | Offline matching       | High     | Core value       | Medium | None       | Prototype |
+| JP-02 | Skill integration      | High     | Reusable product | Medium | JP-01      | Planned   |
+| JP-03 | Marketplace evaluation | Medium   | Distribution     | Medium | JP-02      | Planned   |
+
+Phase 01.1: Core validation is in progress; legacy skill comparison and current registry audit are blocked. Agent Skill integration remains planned.
+
+Phase 01.1.B: the historical copy was located and compared. Core testing passed, while integration remains NO-GO pending decisions on high-impact compatibility differences. Registry audit completed without reported vulnerabilities. Historical provenance remains unverified.

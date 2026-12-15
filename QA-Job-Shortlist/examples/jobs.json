@@ -1,0 +1,15 @@
+{
+  "keywords": ["QA", "SDET"],
+  "skills": ["Playwright", "TypeScript", "API"],
+  "exclude": ["Lead"],
+  "remoteOnly": true,
+  "applied": ["old"],
+  "limit": 5,
+  "jobs": [
+    {"jobId":"a","title":"QA Engineer","company":"Cacao Demo","mode":"remote","location":"LATAM","eligibility":"eligible","description":"Playwright and API testing required. TypeScript preferred.","url":"https://example.org/jobs/a?utm_source=demo"},
+    {"jobId":"b","title":"SDET","company":"Coast Demo","mode":"remote","location":"US only","eligibility":"restricted","description":"API testing and Java required.","url":"https://example.org/jobs/b"},
+    {"title":"QA Engineer","company":"Cacao Demo","mode":"remote","url":"https://example.org/jobs/a"},
+    {"jobId":"old","title":"QA Analyst","company":"Demo","mode":"remote","url":"https://example.org/jobs/c"},
+    {"title":"QA Lead","company":"Demo","mode":"remote","url":"https://example.org/jobs/d"}
+  ]
+}

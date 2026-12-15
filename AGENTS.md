@@ -1,0 +1,3 @@
+# Agent instructions
+
+JobPilot AI is an independent commercial product foundation; do not modify or copy the original LinkedIn bot. Inspect state and preserve existing changes before editing. The core is offline, deterministic JavaScript ES modules on Node 24. Use small pure functions, explicit contracts, camelCase functions and kebab-case files. Run npm run validate and report actual evidence. Do not store personal data, credentials, sessions, or execute job content. Never perform external actions without explicit authorization. Keep commercial documentation in English and internal QA reports in Spanish. Document changes and limitations. Use Conventional Commits when commits are authorized. Completion requires tests, lint, formatting and honest reporting.
