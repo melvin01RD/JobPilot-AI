@@ -220,14 +220,14 @@ const cases = [
     [{}, { url: 'https://example.org/b' }],
     {},
     row([100], ['duplicate']),
-    core([100], [], [['duplicate']]),
+    core([], [100, 100]),
   ],
   [
     '25 duplicate URL',
     [{}, { jobId: '2' }],
     {},
     row([100], ['duplicate']),
-    core([100], [], [['duplicate']]),
+    core([], [100, 100]),
   ],
   [
     '26 URL tracking',
@@ -237,7 +237,7 @@ const cases = [
     ],
     {},
     row([100], ['duplicate']),
-    core([100], [], [['duplicate']]),
+    core([], [100, 100]),
   ],
   [
     '27 different sources',

@@ -1,0 +1,55 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jobpilot:qa-shortlist:input:1",
+  "title": "JobPilot QA shortlist input v1",
+  "type": "object",
+  "required": ["jobs"],
+  "anyOf": [
+    { "required": ["keywords"] },
+    {
+      "required": ["profile"],
+      "properties": { "profile": { "required": ["targetTitles"] } }
+    }
+  ],
+  "properties": {
+    "jobs": { "type": "array", "maxItems": 500, "items": { "type": "object" } },
+    "keywords": { "$ref": "#/$defs/terms" },
+    "skills": { "$ref": "#/$defs/skills" },
+    "titles": { "$ref": "#/$defs/terms" },
+    "exclude": { "$ref": "#/$defs/terms" },
+    "locations": { "$ref": "#/$defs/terms" },
+    "modalities": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "enum": ["remote", "hybrid", "onsite", "unknown"] }
+    },
+    "remoteOnly": { "type": "boolean" },
+    "limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "confirmedSkills": { "$ref": "#/$defs/skills" },
+        "targetSkills": { "$ref": "#/$defs/skills" },
+        "targetTitles": { "$ref": "#/$defs/terms" },
+        "countryOfWork": { "type": "string", "maxLength": 160 },
+        "locationPreferences": { "$ref": "#/$defs/terms" },
+        "workModalities": { "$ref": "#/$defs/terms" },
+        "languages": { "$ref": "#/$defs/skills" },
+        "seniority": { "type": "string", "maxLength": 160 },
+        "outputLanguage": { "type": "string", "maxLength": 160 }
+      }
+    }
+  },
+  "$defs": {
+    "terms": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
+    "skills": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    }
+  }
+}

@@ -20,3 +20,20 @@
 Phase 01.1: Core validation is in progress; legacy skill comparison and current registry audit are blocked. Agent Skill integration remains planned.
 
 Phase 01.1.B: the historical copy was located and compared. Core testing passed, while integration remains NO-GO pending decisions on high-impact compatibility differences. Registry audit completed without reported vulnerabilities. Historical provenance remains unverified.
+
+## Phase 01.1.C
+
+The offline shortlist adapter is under validation. Commercial packaging and phase 02 remain blocked by unresolved identity, history and contract cases. See PHASE_01_1_C_CERTIFICATION.md.
+
+## Phase 01.1.D
+
+Core and adapter work remains NO-GO pending full identity, profile and contract validation. Phase 02 implementation and marketplace packaging remain blocked; public requirements were reviewed independently.
+
+# Sprint 03 follow-up for C16
+
+- S03-C16-01: interpret requests and ask for essential missing data.
+- S03-C16-02: present results and explanations in the requested language.
+- S03-C16-03: support truthful drafts and human review where authorized.
+
+These conversational responsibilities are planned and unverified. The Core
+remains responsible for deterministic filtering, identity, scoring and results.

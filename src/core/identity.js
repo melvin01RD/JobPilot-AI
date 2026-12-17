@@ -1,4 +1,5 @@
 import { normalizeText } from './normalizer.js';
+export const requirementFingerprint = Symbol('requirementFingerprint');
 export function canonicalUrl(value) {
   const url = new URL(value);
   url.hash = '';
@@ -13,10 +14,7 @@ export function identityKeys(job) {
   if (job.provider && job.providerId)
     keys.push(
       'provider:' +
-        JSON.stringify([
-          normalizeText(job.provider),
-          normalizeText(job.providerId),
-        ]),
+        JSON.stringify([normalizeText(job.provider), job.providerId.trim()]),
     );
   if (job.url) keys.push('url:' + canonicalUrl(job.url));
   return keys;

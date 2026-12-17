@@ -1,6 +1,6 @@
 ﻿# Compatibilidad con QA Job Shortlist
 
-Estado: BLOCKED. La carpeta QA-Job-Shortlist y los archivos SKILL.md, scripts/rank.cjs y examples/jobs.json estaban presentes en la fase anterior, pero ya no existen en el directorio actual. La busqueda local no encontro otra copia. No se ejecuto ningun script anterior ni se modifico su contenido. La comparacion real exige recuperar la copia original.
+Estado historico en fase 01.1 (superado en 01.1.B): BLOCKED. La carpeta QA-Job-Shortlist y los archivos SKILL.md, scripts/rank.cjs y examples/jobs.json estaban presentes en la fase anterior, pero ya no existen en el directorio actual. La busqueda local no encontro otra copia. No se ejecuto ningun script anterior ni se modifico su contenido. La comparacion real exige recuperar la copia original.
 
 | Aspecto                              | Core actual                                                 | Clasificacion frente a la Skill |
 | ------------------------------------ | ----------------------------------------------------------- | ------------------------------- |
@@ -40,3 +40,7 @@ La seccion anterior documenta el bloqueo historico y queda superada por la recup
 | C18 | Rendimiento         | maximo 500                             | admite 10000 medidos                      | procesos y resultados distintos                  | no comparacion directa de producto  | baja      | medir de nuevo con adaptador definitivo                     | Cambio intencional           |
 
 Las 46 pruebas y sus entradas/resultados estan en DIFFERENTIAL_TEST_REPORT.md. En particular, las diferencias de remoteOnly, keywords, exclude y applied en los experimentos incluyen mapeo deliberadamente ausente en el adaptador de prueba; no se atribuyen automaticamente a ausencia del filtro en Core. No se declaran funcionalidades perdidas definitivamente ni regresiones confirmadas sin acordar requisitos de integracion.
+
+## Fase 01.1.C
+
+La carpeta historica esta presente y su integridad se verifica por hashes. Las reglas y limites del adaptador vigente se describen en ADAPTER_CONTRACT.md; las diferencias pendientes estan en COMPATIBILITY_DECISIONS.md. Las secciones anteriores son antecedentes y no representan el estado actual.

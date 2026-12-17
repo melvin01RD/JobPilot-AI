@@ -11,3 +11,11 @@ Added individually traceable functional tests, arithmetic and defensive checks, 
 ## Phase 01.1.B - Historical validation
 
 Added historical audit, differential tests, comparative benchmark and dependency audit. Documented unresolved integration contract decisions; no Core business rules or historical files were changed.
+
+## Unreleased - Phase 01.1.C
+
+Added a local shortlist adapter and deterministic evidence rules; changed Core duplicate precedence to avoid filtered records blocking valid ones. Identity and integration certification remain pending.
+
+## Unreleased - Phase 01.1.D
+
+Added conservative identity-conflict handling, bounded payload inspection and partial profile/filter support. The technical gate remains open and the commercial Skill has not been implemented.

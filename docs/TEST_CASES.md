@@ -963,3 +963,7 @@ expect(
   ]).toEqual([1, 1, 1, 1, 3]);
 }
 ```
+
+## Fase 01.1.C
+
+Los casos TC-JP-C-001 a TC-JP-C-030 y sus aserciones y evidencia se encuentran en ACCEPTANCE_TESTS.md. Los 50 casos TC-JP de la fase anterior se conservan arriba sin modificar su evidencia historica.

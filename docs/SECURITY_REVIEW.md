@@ -1,0 +1,11 @@
+﻿# Revision de seguridad - fase 01.1.C
+
+Revision local de src, fixtures y archivos historicos: 15 archivos, cero coincidencias en tres patrones para claves privadas PEM, identificadores AWS y tokens sk_/ghp_. Este escaneo es limitado y no demuestra ausencia de todos los secretos o datos personales. El patch historico contiene instrucciones y referencias a otro proyecto; no se ejecuto ni se debe incluir indiscriminadamente en una distribucion. Los ejemplos son sinteticos. No se encontraron llamadas de red, eval, Function dinamica o child_process en src mediante busqueda estatica.
+
+El adaptador valida HTTPS, rechaza credenciales en URL, limita cantidad y longitud de campos conocidos y no ejecuta instrucciones de ofertas. El contenido se devuelve como evidencia no confiable: cualquier consumidor debe escapar su salida. Riesgos pendientes: limites globales de bytes y de propiedades arbitrarias, entradas JavaScript con getters o ciclos, longitud acumulada de patrones y negaciones complejas; la interfaz esta pensada para datos JSON ya parseados, no objetos hostiles con ejecutables. No se certifica distribucion comercial. .gitignore incluye variables, credenciales, cobertura y datos privados; revisar seleccion explicita de archivos antes de empaquetar.
+
+La auditoria npm online documentada en 01.1.B es historica, no certifica el estado actual. Segun el lockfile, MPL-2.0 y Python-2.0 aparecen entre dependencias de desarrollo u opcionales; no se determinaron obligaciones de todos los artefactos distributivos. Requiere revision de licencias antes de distribuir, sin emitir opinion legal. CI usa Node 24, npm ci y validate con permisos de lectura; checkout/setup-node v4 no se actualizaron ni se verificaron externamente bajo la restriccion local. GitHub Actions no se ejecuto durante esta fase.
+
+## Fase 01.1.D
+
+Se agrego inspeccion UTF-8 de 5 MiB, limites de salida/evidencia y rechazo de ciclos, numeros no finitos y accesores. Un getter no enumerable y un hook toJSON no enumerable se reprodujeron antes de corregirlos. Los objetos JS Proxy pueden ejecutar traps durante introspeccion; la interfaz se debe usar con JSON parseado y un proceso confiable. No se hizo una revision exhaustiva de secretos ni una auditoria online de dependencias en esta fase. Ver RESOURCE_LIMITS.md.

@@ -1,0 +1,21 @@
+﻿{
+  "profile": {
+    "confirmedSkills": ["JavaScript", "Playwright", "Selenium", "Postman"],
+    "targetSkills": ["Python"],
+    "targetTitles": ["QA Automation"],
+    "countryOfWork": "Dominican Republic",
+    "workModalities": ["remote"],
+    "languages": ["Spanish", "English"],
+    "outputLanguage": "es"
+  },
+  "jobs": [
+    {
+      "title": "QA Automation Engineer",
+      "company": "Synthetic Example",
+      "url": "https://example.org/jobs/qa",
+      "mode": "remote",
+      "eligibility": "unknown",
+      "description": "JavaScript and Playwright required."
+    }
+  ]
+}
