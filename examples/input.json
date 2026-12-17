@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "confirmedSkills": ["Playwright", "JavaScript"],
+    "targetTitles": ["QA"]
+  },
+  "jobs": [
+    {
+      "title": "QA Automation Engineer",
+      "company": "Example Company",
+      "url": "https://example.com/jobs/1",
+      "mode": "remote",
+      "eligibility": "unknown",
+      "requirements": ["Playwright", "JavaScript", "SQL"]
+    }
+  ]
+}

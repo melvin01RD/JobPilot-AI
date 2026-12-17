@@ -1,8 +1,10 @@
 import { validateCandidate, validateJob } from './core/validators.js';
-import { identityKeys } from './core/identity.js';
+import { identityKeys, requirementFingerprint } from './core/identity.js';
 import { filterJob } from './core/filters.js';
 import { matchSkills } from './core/matching.js';
 import { sortAndLimit } from './core/ranking.js';
+import { normalizeText } from './core/normalizer.js';
+import { consolidateJobRecords } from './core/consolidation.js';
 /** Rank data offline without mutating inputs. Invalid jobs are reported. */
 export function rankJobs(candidate, jobs, options = {}) {
   const errors = validateCandidate(candidate);
@@ -80,9 +82,39 @@ export function rankJobs(candidate, jobs, options = {}) {
   });
   for (const group of groups) {
     let identityConflict = false;
+    const conflictingFields = new Set();
     if (group.length > 1) {
       const byProviderId = new Map(),
         byProviderUrl = new Map();
+      if (
+        new Set(group.map((entry) => normalizeText(entry.job.company))).size > 1
+      ) {
+        identityConflict = true;
+        conflictingFields.add('company');
+      }
+      for (const field of ['title', 'location', 'modality']) {
+        const values = group
+          .map((entry) => normalizeText(entry.job[field]))
+          .filter((value) => value && value !== 'unknown');
+        if (new Set(values).size > 1) {
+          identityConflict = true;
+          conflictingFields.add(field);
+        }
+      }
+      const requirements = group
+        .map((entry) => entry.job[requirementFingerprint])
+        .filter((value) => typeof value === 'string' && value.length > 0);
+      if (new Set(requirements).size > 1) {
+        identityConflict = true;
+        conflictingFields.add('requirements');
+      }
+      const descriptions = group
+        .map((entry) => normalizeText(entry.job.description))
+        .filter(Boolean);
+      if (new Set(descriptions).size > 1) {
+        identityConflict = true;
+        conflictingFields.add('description');
+      }
       for (const entry of group) {
         const idKey = entry.keys.find((key) => key.startsWith('provider:'));
         const urlKey = entry.keys.find((key) => key.startsWith('url:'));
@@ -93,8 +125,10 @@ export function rankJobs(candidate, jobs, options = {}) {
           (byProviderId.has(idKey) && byProviderId.get(idKey) !== urlKey) ||
           (byProviderUrl.has(providerUrl) &&
             byProviderUrl.get(providerUrl) !== idKey)
-        )
+        ) {
           identityConflict = true;
+          conflictingFields.add('identity');
+        }
         byProviderId.set(idKey, urlKey);
         byProviderUrl.set(providerUrl, idKey);
       }
@@ -110,6 +144,14 @@ export function rankJobs(candidate, jobs, options = {}) {
           job: structuredClone(entry.job),
           match: matchSkills(candidate.skills, entry.job.skills),
           warnings: ['IDENTITY_CONFLICT'],
+          provenance: {
+            sourceIndexes: group
+              .map((item) => item.index)
+              .sort((a, b) => a - b),
+            mergedFields: [],
+            fieldOrigins: {},
+            conflictingFields: [...conflictingFields].sort(),
+          },
         });
       }
       continue;
@@ -138,10 +180,21 @@ export function rankJobs(candidate, jobs, options = {}) {
         duplicates++;
         excluded.push({ index: entry.index, reasons: ['duplicate'] });
       }
+    const consolidated = consolidateJobRecords(accepted, winner);
     const item = {
       index: winner.index,
-      job: structuredClone(winner.job),
-      match: matchSkills(candidate.skills, winner.job.skills),
+      job: consolidated.job,
+      match: matchSkills(candidate.skills, consolidated.job.skills),
+      ...(accepted.length > 1
+        ? {
+            provenance: {
+              sourceIndexes: consolidated.sourceIndexes,
+              mergedFields: consolidated.mergedFields,
+              fieldOrigins: consolidated.fieldOrigins,
+              conflictingFields: [],
+            },
+          }
+        : {}),
     };
     if (restricted.length)
       item.warnings = ['conflicting geographic eligibility'];

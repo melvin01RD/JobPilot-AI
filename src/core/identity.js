@@ -1,4 +1,5 @@
 import { normalizeText } from './normalizer.js';
+export const requirementFingerprint = Symbol('requirementFingerprint');
 export function canonicalUrl(value) {
   const url = new URL(value);
   url.hash = '';

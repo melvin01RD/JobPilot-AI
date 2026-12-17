@@ -41,3 +41,13 @@ The local versioned shortlist adapter extracts bounded, conservative requirement
 ## Phase 01.1.D (local, not certified)
 
 The adapter now checks bounded UTF-8 JSON, accepts a partial synthetic candidate profile and combines several explicit filters. Identity contradictions are reported for human review. Limits, incomplete schema/profile coverage, identity edge cases and platform packaging remain under review; see docs/PHASE_01_1_D_CERTIFICATION.md.
+
+# Local shortlist CLI (experimental)
+
+On Windows PowerShell, use `npm.cmd run shortlist -- --input examples/input.json`
+for JSON, or add `--format markdown` for a readable report. `--help` shows
+usage. The input is a user-supplied local JSON file; this command does not
+search for jobs or submit applications. Scores describe confirmed skill
+matches, not hiring probability. Unknown eligibility needs human review.
+The CLI is experimental: the published schema and end-to-end certification
+remain incomplete. Only Windows was exercised in this development session.

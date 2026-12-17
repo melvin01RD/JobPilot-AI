@@ -10,6 +10,7 @@
   },
   "scripts": {
     "demo": "node scripts/demo.js",
+    "shortlist": "node scripts/shortlist.js",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",

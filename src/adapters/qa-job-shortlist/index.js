@@ -1,6 +1,10 @@
 import { LIMITS, inspectPayload } from './limits.js';
 import { rankJobs } from '../../index.js';
-import { canonicalUrl, identityKeys } from '../../core/identity.js';
+import {
+  canonicalUrl,
+  identityKeys,
+  requirementFingerprint,
+} from '../../core/identity.js';
 import { matchSkills } from '../../core/matching.js';
 import { sortAndLimit } from '../../core/ranking.js';
 import { containsTerm, extractSkills, SKILLS } from './skills.js';
@@ -330,7 +334,8 @@ export function adaptShortlist(input, configuration = {}) {
   const candidates = [],
     indexes = [],
     skipped = [],
-    invalid = [];
+    invalid = [],
+    remoteFiltered = new Set();
   input.jobs.forEach((j, index) => {
     if (!object(j)) {
       invalid.push(
@@ -435,10 +440,12 @@ export function adaptShortlist(input, configuration = {}) {
     }
     if (input.remoteOnly && mode !== 'remote') {
       skipped.push({ index, reasons: ['remote-unconfirmed'] });
-      return;
+      if (mode === 'unknown') return;
+      remoteFiltered.add(index);
     }
     if (!keywords.some((x) => containsTerm(j.title, x))) {
-      skipped.push({ index, reasons: ['no-title-match'] });
+      if (!remoteFiltered.has(index))
+        skipped.push({ index, reasons: ['no-title-match'] });
       return;
     }
     if (
@@ -446,7 +453,8 @@ export function adaptShortlist(input, configuration = {}) {
       eligibility !== 'restricted' &&
       !input.eligibility.includes(eligibility)
     ) {
-      skipped.push({ index, reasons: ['eligibility'] });
+      if (!remoteFiltered.has(index))
+        skipped.push({ index, reasons: ['eligibility'] });
       return;
     }
     const evidence = extractSkills(
@@ -476,7 +484,19 @@ export function adaptShortlist(input, configuration = {}) {
       ...(normalizedUrl ? { url: normalizedUrl } : {}),
       ...(providerId ? { provider, providerId } : {}),
     };
-    candidates.push({ ...mapped, evidence });
+    const fingerprint = JSON.stringify(
+      [
+        ...new Set(
+          evidence.filter((x) => x.kind === 'required').map((x) => x.skill),
+        ),
+      ].sort(),
+    );
+    candidates.push({
+      ...mapped,
+      evidence,
+      [requirementFingerprint]:
+        fingerprint === '[]' && j.requirements === undefined ? '' : fingerprint,
+    });
     indexes.push(index);
   });
   const candidate = {
@@ -489,6 +509,13 @@ export function adaptShortlist(input, configuration = {}) {
   });
   const make = (item) => {
     const evidence = item.job.evidence;
+    const sourceRow = (
+      item.warnings?.includes('IDENTITY_CONFLICT')
+        ? [item.index]
+        : (item.provenance?.sourceIndexes ?? [item.index])
+    )
+      .map((index) => input.jobs[indexes[index]])
+      .find((row) => row.jobId !== undefined);
     const negatives = new Set(
       evidence.filter((x) => x.kind === 'not required').map((x) => x.skill),
     );
@@ -508,8 +535,12 @@ export function adaptShortlist(input, configuration = {}) {
       index: indexes[item.index],
       title: item.job.title,
       company: item.job.company,
+      ...(sourceRow
+        ? { source: sourceRow.source ?? 'manual', jobId: sourceRow.jobId }
+        : {}),
       url: item.job.url ?? null,
       mode: item.job.modality,
+      ...(item.job.location ? { location: item.job.location } : {}),
       eligibility: item.job.eligibility,
       score: match.score,
       displayScore: match.score === null ? null : Math.round(match.score),
@@ -521,20 +552,46 @@ export function adaptShortlist(input, configuration = {}) {
         evidence.some((x) => x.kind === 'ambiguous') ||
         Boolean(item.warnings),
       warnings: item.warnings ?? [],
+      ...(item.provenance
+        ? {
+            sourceIndexes: item.provenance.sourceIndexes.map(
+              (index) => indexes[index],
+            ),
+            mergedFields: item.provenance.mergedFields,
+            fieldOrigins: Object.fromEntries(
+              Object.entries(item.provenance.fieldOrigins).map(
+                ([field, origins]) => [
+                  field,
+                  origins.map((index) => indexes[index]),
+                ],
+              ),
+            ),
+            conflictingFields: item.provenance.conflictingFields,
+          }
+        : {}),
     };
   };
   const sorted = (items) =>
     sortAndLimit(
-      items.map((x) => {
-        const row = make(x);
-        return { match: { score: row.score }, row };
-      }),
+      items
+        .filter((x) => !remoteFiltered.has(indexes[x.index]))
+        .map((x) => {
+          const row = make(x);
+          return { match: { score: row.score }, row };
+        }),
       limit,
     ).map((x) => x.row);
   const shortlist = sorted(result.ranked),
     pending = sorted(result.pending);
+  const eligibleCount = result.ranked.filter(
+    (x) => !remoteFiltered.has(indexes[x.index]),
+  ).length;
+  const pendingCount = result.pending.filter(
+    (x) => !remoteFiltered.has(indexes[x.index]),
+  ).length;
   for (const row of result.excluded)
-    skipped.push({ index: indexes[row.index], reasons: row.reasons });
+    if (!remoteFiltered.has(indexes[row.index]))
+      skipped.push({ index: indexes[row.index], reasons: row.reasons });
   skipped.sort((a, b) => a.index - b.index);
   invalid.sort((a, b) => a.index - b.index);
   const response = {
@@ -545,14 +602,13 @@ export function adaptShortlist(input, configuration = {}) {
     invalid,
     stats: {
       received: input.jobs.length,
-      eligible: result.stats.eligible,
-      pending: result.stats.pending,
+      eligible: eligibleCount,
+      pending: pendingCount,
       duplicates: result.stats.duplicates,
       invalid: invalid.length,
       skipped: skipped.length,
       omitted:
-        Math.max(0, result.stats.eligible - limit) +
-        Math.max(0, result.stats.pending - limit),
+        Math.max(0, eligibleCount - limit) + Math.max(0, pendingCount - limit),
     },
     warnings,
     errors: [],

@@ -28,3 +28,12 @@ The offline shortlist adapter is under validation. Commercial packaging and phas
 ## Phase 01.1.D
 
 Core and adapter work remains NO-GO pending full identity, profile and contract validation. Phase 02 implementation and marketplace packaging remain blocked; public requirements were reviewed independently.
+
+# Sprint 03 follow-up for C16
+
+- S03-C16-01: interpret requests and ask for essential missing data.
+- S03-C16-02: present results and explanations in the requested language.
+- S03-C16-03: support truthful drafts and human review where authorized.
+
+These conversational responsibilities are planned and unverified. The Core
+remains responsible for deterministic filtering, identity, scoring and results.
