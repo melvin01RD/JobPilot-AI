@@ -27,6 +27,30 @@ fue modificado en esta remediación. Los resultados históricos originales se
 conservan en `DIFFERENTIAL_TEST_REPORT.md`. Las decisiones C01 y C16 impiden
 aprobar AC-02 sin cerrar su evidencia o alcance, respectivamente.
 
+### C01: evidencia de interfaz (MT-04.1)
+
+La interfaz histórica recibe JSON y devuelve `shortlist`, `skipped`, `invalid`
+y `omitted`; errores globales en la API histórica lanzan excepciones. El
+adaptador v1 devuelve una estructura versionada con `shortlist`, `pending`,
+`skipped`, `invalid`, `stats`, `warnings` y `errors`; errores globales se
+devuelven estructurados. Separar elegibilidad desconocida y usar errores por
+campo son decisiones documentadas, no equivalencia literal de formatos.
+
+`tests/integration/adapter-compatibility.test.js` añade verificaciones de
+entrada válida y estructura de salida, fila inválida junto a una válida con
+índices originales, error global por palabras clave ausentes y separación de
+elegibilidad desconocida con resultados omitidos. Los escenarios comparan con
+el motor histórico cuando corresponde. No se modificó el comportamiento del
+adaptador. La prueba específica pasó 6 casos; la suite de compatibilidad previa
+a este cambio pasó 48 casos.
+
+**C01 continúa BLOCKED**: el contrato de entrada existente es incompleto y no
+existen esquemas verificables de salida y errores ni evidencia integral de
+conformidad Draft 2020-12. Hace falta definir y validar esos contratos contra
+el runtime, incluidas las reglas por fila y por llamada, para poder decidir la
+conformidad completa; las pruebas anteriores no la demuestran. No se modifica
+la decisión de ninguna otra diferencia ni se cierra AC-02.
+
 ## C16: decisión de alcance, remediación 02
 
 La decisión de producto de esta remediación sustituye la necesidad de decidir

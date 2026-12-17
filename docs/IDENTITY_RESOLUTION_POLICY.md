@@ -10,7 +10,8 @@ revisión, pues pueden corresponder a empresas distintas o a intermediarios; el
 motor no decide cuál es correcto. El historial se aplica directamente, sin
 propagarse por ese grupo. La normalización no resuelve alias empresariales.
 
-Remediación 02: el Core también envía a revisión las filas de un grupo con
+Antecedente de remediación 02 (parcialmente superado por la sección de
+consolidación posterior): el Core también envía a revisión las filas de un grupo con
 títulos, ubicaciones o modalidades conocidas distintas tras normalización.
 Un valor ausente o `unknown` no constituye una contradicción. El adaptador
 proporciona una huella interna de los requisitos obligatorios identificados;
@@ -40,6 +41,11 @@ diferencias de requisitos obligatorios identificados también producen revisión
 Un array de requisitos explícitamente vacío se distingue de uno omitido; si
 otro registro declara requisitos obligatorios, el grupo queda pendiente. La
 consolidación no contempla todos los campos arbitrarios de entrada.
+
+El Core combina las habilidades complementarias de registros compatibles,
+con etiquetas comparadas por normalización y los índices contribuyentes en
+`fieldOrigins.skills`. La unión no resuelve contradicciones semánticas; la
+evidencia de regresión está en `tests/regression/sprint-04-consolidation.test.js`.
 
 Para `remoteOnly`, una modalidad conocida descartada participa en la detección
 de conflictos y no se muestra como recomendación. Otros filtros aún se

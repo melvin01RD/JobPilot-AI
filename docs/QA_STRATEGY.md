@@ -6,4 +6,4 @@ Fase 01.1: pruebas identificadas TC-JP-001 a TC-JP-050, calculos independientes,
 
 ## Fase 01.1.C
 
-La suite incluye pruebas de aceptacion, controles unitarios del adaptador y comparacion con el motor historico. La cobertura abarca src completo; la evidencia de ejecucion y los bloqueos aparecen en QA_REPORT.md y PHASE_01_1_C_CERTIFICATION.md.
+La suite incluye pruebas de aceptacion, controles unitarios del adaptador y comparacion con el motor historico. La cobertura abarca src completo; la evidencia historica aparece en QA_REPORT.md y el estado vigente en PROJECT_STATUS.md.

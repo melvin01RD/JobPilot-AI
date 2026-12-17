@@ -4,7 +4,7 @@ Linea base local: rama `feature/jobpilot-core-v0.1.0`, HEAD `3d1a06c9b6d81549039
 
 Se implementaron deteccion conservadora de conflictos de identidad, proteccion frente a puentes descartados, preservacion de mayusculas de IDs, controles de payload UTF-8, limites de campo, perfil sintetico y varios filtros. Las pruebas de regresion reprodujeron previamente dos colisiones, payload excesivo, perfil de 200 habilidades y hooks no enumerables. Los casos antiguos afectados por la regla intencional se actualizaron; el informe diferencial anterior conserva su resultado historico. No se modifico el motor historico.
 
-Estado: etapa A NO-GO; etapa B BLOCKED. Ver P0_RESOLUTION_MATRIX.md para los cinco bloqueos, COMPATIBILITY_DECISIONS.md para C01–C18 y PHASE_01_1_D_CERTIFICATION.md para las siete decisiones. Los limites estan centralizados pero no configurables por llamada; el esquema JSON es descriptivo y aun no cubre ni valida por completo todos los campos y errores por fila. Persisten huecos en pruebas de interacciones de grafo, historial, elegibilidad, perfil y filtros. No se presenta la fase como certificada.
+Estado en esa fase: etapa A NO-GO; etapa B BLOCKED. Ver P0_RESOLUTION_MATRIX.md para los cinco bloqueos y COMPATIBILITY_DECISIONS.md para C01–C18. Las decisiones vigentes se consultan en PROJECT_STATUS.md. Los limites entonces estaban centralizados pero no eran configurables por llamada; el esquema JSON era descriptivo y no cubria ni validaba completamente todos los campos y errores por fila. Persistian huecos en pruebas de interacciones de grafo, historial, elegibilidad, perfil y filtros. No se presenta la fase como certificada.
 
 ## Reevaluacion de criterios originales
 
@@ -45,4 +45,4 @@ Version candidata recomendada: 0.2.0 por cambios observables de identidad y adap
 | Criterios aprobados / bloqueados          |              15/5 |              15/5 |              15/5 |
 | P0 resueltos / bloqueados                 |               0/4 |               0/4 |               0/4 |
 
-La evaluacion de criterios no es una prueba automatizada y se mantiene por los pendientes de P0_RESOLUTION_MATRIX.md. Cobertura total no elimina dichos bloqueos. Lint, formato, demo, suites parciales y diff --check pasaron; Git mostro advertencias de acceso a configuracion global. Los benchmarks controlados y sus limitaciones constan en PERFORMANCE_REPORT.md. Requisitos oficiales y porcentaje acotado de paquete sin artefacto: AGENSI_COMPLIANCE_MATRIX.md.
+La evaluacion de criterios no es una prueba automatizada y se mantiene por los pendientes de P0_RESOLUTION_MATRIX.md. Cobertura total no elimina dichos bloqueos. Lint, formato, demo, suites parciales y diff --check pasaron; Git mostro advertencias de acceso a configuracion global. Los benchmarks controlados y sus limitaciones constan en PERFORMANCE_REPORT.md. Requisitos oficiales y evaluacion acotada de paquete sin artefacto: AGENSI_REQUIREMENTS.md.

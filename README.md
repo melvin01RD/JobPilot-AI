@@ -1,53 +1,44 @@
 # JobPilot AI
 
-Offline foundations for deterministic job matching and future agent skills.
+JobPilot AI is an offline, deterministic foundation for comparing synthetic job
+records with candidate skills. It validates and groups records, ranks matches,
+and separates offers requiring eligibility or identity review. Scores describe
+textual overlap, not hiring probability or proof of eligibility.
 
-## Features
+Version 0.1.0 is a prototype. The Core, adapter and experimental local CLI
+have automated tests but are not technically certified. The experimental Agent
+Skill and commercial distribution have not been validated. No job search,
+LinkedIn access, application submission, marketplace integration or external AI
+service is implemented. See [project status](docs/PROJECT_STATUS.md).
 
-The initial core validates inputs, normalizes skill labels, deduplicates jobs, filters, ranks and separates unknown eligibility. Scores describe exact textual skill overlap, not hiring likelihood. Remote status does not establish geographic eligibility.
+## Requirements and quick start
 
-## Architecture
+Use Node.js 24 and npm. Install the locked development dependencies with
+`npm ci`. Use synthetic data; do not put credentials, sessions or personal
+information in inputs or fixtures.
 
-ES modules in src/core are composed by rankJobs in src/index.js. Inputs are not mutated and no network access is required. See docs/ARCHITECTURE.md.
+```sh
+npm run demo
+npm run shortlist -- --input examples/input.json --format json
+npm run shortlist -- --input examples/input.json --format markdown
+npm run validate
+```
 
-## Requirements and installation
+On Windows PowerShell, use `npm.cmd` if execution policy prevents `npm` from
+running. `node scripts/shortlist.js --help` describes the local CLI. The CLI
+reads a local JSON file; it does not fetch URLs. Unknown eligibility requires
+human review. Consult [security](SECURITY.md) before handling any data.
 
-Node.js 24 and npm. Run npm ci.
+## Documentation
 
-## Quick start and demo
+- [Project status and open gates](docs/PROJECT_STATUS.md)
+- [Architecture](docs/ARCHITECTURE.md) and [product requirements](docs/PRODUCT_REQUIREMENTS.md)
+- [Adapter contract](docs/ADAPTER_CONTRACT.md), [resource limits](docs/RESOURCE_LIMITS.md), and [input schema](src/contracts/shortlist-input-v1.schema.json)
+- [Identity policy](docs/IDENTITY_RESOLUTION_POLICY.md) and [filter precedence](docs/FILTER_PRECEDENCE.md)
+- [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) and [testing](docs/TESTING.md)
+- [Compatibility decisions](docs/CORE_COMPATIBILITY_MATRIX.md), [roadmap](docs/ROADMAP.md), and [changelog](CHANGELOG.md)
+- [Agensi requirements](docs/AGENSI_REQUIREMENTS.md) and [distribution limitations](docs/SKILL_DISTRIBUTION.md)
 
-Run npm run demo for synthetic data. Import rankJobs from src/index.js to use the core.
-
-## Testing
-
-Run npm run validate, npm test, or npm run test:coverage.
-
-## Security
-
-Do not provide credentials or personal data in fixtures. Job text is untrusted data. See SECURITY.md.
-
-## Project status
-
-Foundation prototype, version 0.1.0. It does not automate applications, access LinkedIn, provide AI, or integrate marketplaces.
-
-## Roadmap
-
-See docs/ROADMAP.md.
-
-## Phase 01.1.C (local work in progress)
-
-The local versioned shortlist adapter extracts bounded, conservative requirement evidence and preserves unknown eligibility for review. The Core now evaluates filters before reserving an identity and prefers eligible duplicates. Contract and identity limitations remain under review; the product is not ready for commercial release. See docs/ADAPTER_CONTRACT.md and docs/PHASE_01_1_C_CERTIFICATION.md.
-
-## Phase 01.1.D (local, not certified)
-
-The adapter now checks bounded UTF-8 JSON, accepts a partial synthetic candidate profile and combines several explicit filters. Identity contradictions are reported for human review. Limits, incomplete schema/profile coverage, identity edge cases and platform packaging remain under review; see docs/PHASE_01_1_D_CERTIFICATION.md.
-
-# Local shortlist CLI (experimental)
-
-On Windows PowerShell, use `npm.cmd run shortlist -- --input examples/input.json`
-for JSON, or add `--format markdown` for a readable report. `--help` shows
-usage. The input is a user-supplied local JSON file; this command does not
-search for jobs or submit applications. Scores describe confirmed skill
-matches, not hiring probability. Unknown eligibility needs human review.
-The CLI is experimental: the published schema and end-to-end certification
-remain incomplete. Only Windows was exercised in this development session.
+The input schema is preliminary and is not a complete runtime validator. Output
+and error schemas are not yet available. Historical reports in `docs/` record
+earlier snapshots; they do not supersede the current status.

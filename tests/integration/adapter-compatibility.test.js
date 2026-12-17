@@ -53,3 +53,94 @@ it('real adapter makes raw historical IDs ambiguous instead of excluding unrelat
   expect(after.shortlist).toHaveLength(1);
   expect(after.warnings[0].code).toBe('AMBIGUOUS_HISTORY');
 });
+
+it('C01 translates a common valid request and keeps the versioned response structure', () => {
+  const data = {
+    keywords: ['QA'],
+    skills: ['Java'],
+    jobs: [
+      {
+        title: 'QA',
+        company: 'Example',
+        url: 'https://example.org/1',
+        eligibility: 'eligible',
+        description: 'Java is required.',
+      },
+    ],
+  };
+  const historical = old(data);
+  const actual = adaptShortlist(data);
+  expect(historical.shortlist[0]).toMatchObject({ index: 0, score: 100 });
+  expect(actual).toMatchObject({
+    version: '1',
+    shortlist: [{ index: 0, score: 100, matched: ['java'], missing: [] }],
+    pending: [],
+    skipped: [],
+    invalid: [],
+    stats: { received: 1, eligible: 1, invalid: 0, omitted: 0 },
+    warnings: [],
+    errors: [],
+  });
+});
+
+it('C01 isolates an invalid row while retaining the valid row and its original index', () => {
+  const data = {
+    keywords: ['QA'],
+    jobs: [
+      { title: '', company: 'Example', url: 'https://example.org/1' },
+      {
+        title: 'QA',
+        company: 'Example',
+        url: 'https://example.org/2',
+        eligibility: 'eligible',
+      },
+    ],
+  };
+  expect(old(data).invalid).toEqual([{ index: 0, reason: 'Invalid title' }]);
+  const actual = adaptShortlist(data);
+  expect(actual.shortlist.map((row) => row.index)).toEqual([1]);
+  expect(actual.invalid).toEqual([
+    {
+      code: 'INVALID_JOB',
+      message: 'Invalid job fields',
+      field: 'jobs',
+      index: 0,
+    },
+  ]);
+  expect(actual.errors).toEqual([]);
+  expect(actual.stats).toMatchObject({ received: 2, invalid: 1, eligible: 1 });
+});
+
+it('C01 returns a structured global error instead of the historical exception', () => {
+  const data = { jobs: [] };
+  expect(() => old(data)).toThrow('Invalid keywords');
+  expect(adaptShortlist(data)).toEqual({
+    version: '1',
+    errors: [
+      {
+        code: 'INVALID_KEYWORDS',
+        message: 'keywords must be a nonempty list',
+        field: 'keywords',
+      },
+    ],
+  });
+});
+
+it('C01 keeps unknown eligibility separate while reporting empty and omitted results', () => {
+  const data = {
+    keywords: ['QA'],
+    limit: 1,
+    jobs: [
+      { title: 'QA', company: 'Example', url: 'https://example.org/1' },
+      { title: 'QA', company: 'Example', url: 'https://example.org/2' },
+    ],
+  };
+  const historical = old(data);
+  const actual = adaptShortlist(data);
+  expect(historical.shortlist.map((row) => row.index)).toEqual([0]);
+  expect(historical.omitted).toBe(1);
+  expect(actual.shortlist).toEqual([]);
+  expect(actual.pending.map((row) => row.index)).toEqual([0]);
+  expect(actual.stats).toMatchObject({ received: 2, pending: 2, omitted: 1 });
+  expect(actual.errors).toEqual([]);
+});
