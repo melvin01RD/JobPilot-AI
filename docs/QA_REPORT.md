@@ -17,7 +17,7 @@ Se agregaron 50 pruebas trazables TC-JP-001 a TC-JP-050 y 11 pruebas de aritmeti
 
 Las ramas antes no ejecutadas incluyeron opciones nulas y miembros invalidos, y comparaciones con puntuaciones null en el ordenamiento. Los objetivos por modulo se alcanzan en esta ejecucion. No se excluyeron archivos para elevar cobertura. No se alteraron reglas de negocio.
 
-La certificacion completa sigue pendiente: no se puede comparar la Skill anterior porque sus archivos no estan disponibles; la auditoria actualizada del registro esta bloqueada por la restriccion de trabajo local. Ver REGRESSION_REPORT.md, DEPENDENCY_AUDIT.md, PERFORMANCE_REPORT.md y SKILL_COMPATIBILITY.md. La CI de GitHub no se ejecuto remotamente.
+La certificacion completa seguia pendiente: no se podia comparar la Skill anterior porque sus archivos no estaban disponibles; la auditoria actualizada del registro estaba bloqueada por la restriccion de trabajo local. Ver DEPENDENCY_AUDIT.md, PERFORMANCE_REPORT.md y SKILL_COMPATIBILITY.md. La CI de GitHub no se ejecuto remotamente.
 
 ## Actualizacion 01.1.B
 
@@ -32,3 +32,15 @@ Suites: unit 41, integracion 4, regresion 110, aceptacion 84; compatibilidad esp
 ## Validacion final 01.1.D
 
 Dos ejecuciones consecutivas de `npm run validate`: 15 archivos y 311 pruebas aprobadas en cada una; 0 fallidas y 0 omitidas. Cobertura V8 global y por archivo: 100 % sentencias (467/467), ramas (471/471), funciones (77/77) y lineas (407/407). Respecto a la linea base de 239, son 72 pruebas netas adicionales. Se ejecutaron por separado unitarias (61), integracion (4), regresion (126), aceptacion (120), compatibilidad (48) y demo. Los casos nuevos y su evidencia estan en PHASE_01_1_D_TESTS.md. No se ejecutaron pruebas comerciales o de agentes reales.
+
+## Trazabilidad historica de regresion
+
+En las primeras comparaciones se corrigieron dos expectativas: el motor
+historico devuelve `null` para habilidades nulas y la precision IEEE-754 depende
+del orden de operaciones; no se modificaron los motores. DIFF-46 cambio en
+01.1.C para conservar la segunda fila. En 01.1.D cambiaron DIFF-24, DIFF-25,
+DIFF-26 y casos de tracking y puentes para enviar identidades contradictorias
+a revision; se mantuvieron pruebas de duplicados compatibles. Los resultados
+anteriores se conservan en DIFFERENTIAL_TEST_REPORT.md, los 50 casos originales
+en TEST_CASES.md y las pruebas de mapeo del adaptador en
+`tests/integration/adapter-compatibility.test.js`.

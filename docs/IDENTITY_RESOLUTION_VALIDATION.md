@@ -11,8 +11,10 @@ Pasos: construir los registros indicados, llamar a `rankJobs` o
 `adaptShortlist`, verificar las aserciones del archivo. Resultado esperado:
 los conjuntos, razones y advertencias especificados en la tabla; las
 aserciones pasaron en las ejecuciones indicadas. Prioridad P1 salvo ID-021 y
-ID-022, P0 por pérdida potencial de información. Evidencia: comandos en
-`SPRINT_01_REMEDIATION_01.md`.
+ID-022, P0 por pérdida potencial de información. Evidencia histórica: la suite
+de compatibilidad pasó 48 pruebas y la ejecución específica de identidad y
+validación del adaptador pasó 62 después de la corrección; los casos y sus
+archivos automatizados se detallan en la tabla.
 
 | ID     | Datos y resultado esperado / obtenido                                                                     | Automatización                                            | Estado  |
 | ------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------- |

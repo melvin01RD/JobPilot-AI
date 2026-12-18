@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Consolidated navigation, testing guidance, current status and future work;
+  retained historical evidence separately from current certification claims.
+
+### Fixed
+
+- Preserve complementary Core skills when compatible records are consolidated
+  in the current uncommitted working tree.
+
 ## 0.1.0
 
 Initial local core and QA foundation.

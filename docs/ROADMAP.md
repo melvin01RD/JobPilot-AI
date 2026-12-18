@@ -1,39 +1,21 @@
 # Roadmap
 
-1. Project Foundation ? in progress
-2. JobPilot Core ? planned refinement
-3. QA Job Shortlist Integration ? planned
-4. Agent Skill Packaging ? planned
-5. Agensi Tools Integration ? evaluation planned
-6. AI Agent Compatibility Testing ? planned
-7. Security and QA Certification ? planned
-8. Commercial Validation ? planned
-9. Marketplace Launch ? planned
-10. Product Expansion ? planned
+The current gate decisions and evidence are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+States describe planned work, not a release authorization.
 
-| ID    | Feature                | Priority | Commercial value | Effort | Dependency | Status    |
-| ----- | ---------------------- | -------- | ---------------- | ------ | ---------- | --------- |
-| JP-01 | Offline matching       | High     | Core value       | Medium | None       | Prototype |
-| JP-02 | Skill integration      | High     | Reusable product | Medium | JP-01      | Planned   |
-| JP-03 | Marketplace evaluation | Medium   | Distribution     | Medium | JP-02      | Planned   |
+| Priority | Work                                                                                       | State       | Dependency                                                        |
+| -------- | ------------------------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------- |
+| P0       | Complete input, output and error contracts and runtime conformance (AC-04, C01).           | Blocked     | Define schema/runtime boundaries and row-level errors.            |
+| P0       | Verify identity, consolidation, filtered conflicts, history and eligibility (AC-03).       | In Progress | Resolve observed gaps and exercise interactions and permutations. |
+| P0       | Resolve and individually verify high-severity historical differences (AC-02).              | Blocked     | AC-03 and AC-04 evidence.                                         |
+| P1       | Complete regression, CLI coverage, security and reproducible performance evidence (AC-12). | Blocked     | Stable contracts and identity behavior.                           |
+| P1       | Reconcile documentation and traceability (AC-17).                                          | In Progress | Verified behavior and criterion-level evidence.                   |
+| P2       | Validate the experimental Agent Skill with real supported agents and isolated packaging.   | Deferred    | Core and adapter gates.                                           |
+| P3       | Evaluate marketplace distribution, payment and commercial release.                         | Deferred    | Technical gates, privacy, licensing and platform validation.      |
 
-Phase 01.1: Core validation is in progress; legacy skill comparison and current registry audit are blocked. Agent Skill integration remains planned.
-
-Phase 01.1.B: the historical copy was located and compared. Core testing passed, while integration remains NO-GO pending decisions on high-impact compatibility differences. Registry audit completed without reported vulnerabilities. Historical provenance remains unverified.
-
-## Phase 01.1.C
-
-The offline shortlist adapter is under validation. Commercial packaging and phase 02 remain blocked by unresolved identity, history and contract cases. See PHASE_01_1_C_CERTIFICATION.md.
-
-## Phase 01.1.D
-
-Core and adapter work remains NO-GO pending full identity, profile and contract validation. Phase 02 implementation and marketplace packaging remain blocked; public requirements were reviewed independently.
-
-# Sprint 03 follow-up for C16
-
-- S03-C16-01: interpret requests and ask for essential missing data.
-- S03-C16-02: present results and explanations in the requested language.
-- S03-C16-03: support truthful drafts and human review where authorized.
-
-These conversational responsibilities are planned and unverified. The Core
-remains responsible for deterministic filtering, identity, scoring and results.
+The offline Core, adapter and local CLI are implemented as prototypes; their
+certification remains blocked. Conversational follow-ups remain unverified:
+S03-C16-01 (understand requests and ask for missing data), S03-C16-02 (present
+and explain results in the requested language), and S03-C16-03 (truthful drafts
+and human review when authorized). No automatic applications are planned by
+these entries.

@@ -26,6 +26,26 @@ export function consolidateJobRecords(entries, representative) {
       );
     });
     if (!present.length) continue;
+    if (field === 'skills') {
+      const values = new Map();
+      for (const { job: row } of present)
+        for (const skill of row.skills) {
+          const key = normalizeText(skill);
+          const previous = values.get(key);
+          if (previous === undefined || skill < previous)
+            values.set(key, skill);
+        }
+      const combined = [...values.entries()]
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([, value]) => value);
+      if (JSON.stringify(combined) !== JSON.stringify(job.skills))
+        mergedFields.push(field);
+      job.skills = combined;
+      fieldOrigins[field] = present
+        .map(({ index }) => index)
+        .sort((a, b) => a - b);
+      continue;
+    }
     const current = job[field];
     if (
       current === undefined ||
