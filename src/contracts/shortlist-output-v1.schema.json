@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:jobpilot:qa-shortlist:output:1",
+  "title": "JobPilot QA shortlist response v1",
+  "type": "object",
+  "required": ["version", "errors"],
+  "properties": {
+    "version": { "const": "1" },
+    "errors": { "type": "array", "items": { "$ref": "#/definitions/error" } },
+    "shortlist": { "$ref": "#/definitions/results" },
+    "pending": { "$ref": "#/definitions/results" },
+    "skipped": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/skipped" }
+    },
+    "invalid": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/definitions/error" }, { "required": ["index"] }]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/warning" }
+    },
+    "stats": { "$ref": "#/definitions/stats" }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "shortlist",
+        "pending",
+        "skipped",
+        "invalid",
+        "warnings",
+        "stats"
+      ],
+      "properties": { "errors": { "maxItems": 0 } }
+    },
+    {
+      "properties": { "errors": { "minItems": 1 } },
+      "not": {
+        "anyOf": [
+          { "required": ["shortlist"] },
+          { "required": ["pending"] },
+          { "required": ["skipped"] },
+          { "required": ["invalid"] },
+          { "required": ["warnings"] },
+          { "required": ["stats"] }
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "index": { "type": "integer", "minimum": 0 },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "indexes": { "type": "array", "items": { "$ref": "#/definitions/index" } },
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "field"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string" },
+        "field": { "type": "string" },
+        "index": { "$ref": "#/definitions/index" }
+      },
+      "additionalProperties": false
+    },
+    "warning": {
+      "type": "object",
+      "required": ["code", "message", "field"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "field": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "skipped": {
+      "type": "object",
+      "required": ["index", "reasons"],
+      "properties": {
+        "index": { "$ref": "#/definitions/index" },
+        "reasons": { "$ref": "#/definitions/strings" }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["skill", "kind", "evidence"],
+      "properties": {
+        "skill": { "type": "string" },
+        "kind": {
+          "enum": ["required", "preferred", "not required", "ambiguous"]
+        },
+        "evidence": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "if": {
+        "properties": { "score": { "type": "null" } },
+        "required": ["score"]
+      },
+      "then": { "properties": { "displayScore": { "type": "null" } } },
+      "else": { "properties": { "displayScore": { "type": "integer" } } },
+      "required": [
+        "index",
+        "title",
+        "company",
+        "url",
+        "mode",
+        "eligibility",
+        "score",
+        "displayScore",
+        "matched",
+        "missing",
+        "evidence",
+        "reviewRequired",
+        "warnings"
+      ],
+      "properties": {
+        "index": { "$ref": "#/definitions/index" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "source": { "type": "string" },
+        "jobId": { "type": ["string", "integer"] },
+        "url": { "type": ["string", "null"] },
+        "mode": { "enum": ["remote", "hybrid", "onsite", "unknown"] },
+        "location": { "type": "string" },
+        "eligibility": { "enum": ["eligible", "restricted", "unknown"] },
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "displayScore": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "matched": { "$ref": "#/definitions/strings" },
+        "missing": { "$ref": "#/definitions/strings" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        },
+        "reviewRequired": { "type": "boolean" },
+        "warnings": { "$ref": "#/definitions/strings" },
+        "sourceIndexes": { "$ref": "#/definitions/indexes" },
+        "mergedFields": { "$ref": "#/definitions/strings" },
+        "conflictingFields": { "$ref": "#/definitions/strings" },
+        "fieldOrigins": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/indexes" }
+        }
+      },
+      "dependencies": {
+        "source": ["jobId"],
+        "jobId": ["source"],
+        "sourceIndexes": ["mergedFields", "fieldOrigins", "conflictingFields"],
+        "mergedFields": ["sourceIndexes", "fieldOrigins", "conflictingFields"],
+        "fieldOrigins": ["sourceIndexes", "mergedFields", "conflictingFields"],
+        "conflictingFields": ["sourceIndexes", "mergedFields", "fieldOrigins"]
+      },
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "#/definitions/result" }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "received",
+        "eligible",
+        "pending",
+        "duplicates",
+        "invalid",
+        "skipped",
+        "omitted"
+      ],
+      "properties": {
+        "received": { "$ref": "#/definitions/index" },
+        "eligible": { "$ref": "#/definitions/index" },
+        "pending": { "$ref": "#/definitions/index" },
+        "duplicates": { "$ref": "#/definitions/index" },
+        "invalid": { "$ref": "#/definitions/index" },
+        "skipped": { "$ref": "#/definitions/index" },
+        "omitted": { "$ref": "#/definitions/index" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

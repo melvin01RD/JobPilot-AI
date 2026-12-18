@@ -25,20 +25,20 @@ La evaluacion siguiente corresponde a la revision de fuentes del 2026-12-15.
 Los requisitos identificados no equivalen a cumplimiento comprobado; no se ha
 certificado ningun paquete comercial final.
 
-| ID | Estado | Accion pendiente |
-| --- | --- | --- |
-| AG-01 | BLOCKED | Crear y revisar el paquete de una skill despues del gate tecnico. |
-| AG-02 | BLOCKED | Crear y validar el SKILL.md comercial. |
-| AG-03 | NOT RUN | Construir y medir el ZIP con lista de archivos permitidos. |
-| AG-04 | NOT RUN | Evaluar el canal de entrega y su limite. |
-| AG-05 | NOT RUN | Inspeccionar el contenido del paquete final. |
-| AG-06 | BLOCKED | Generar y probar un script autocontenido en aislamiento. |
-| AG-07 | NOT RUN | Medir la logica del script; el tamaño es una recomendacion. |
-| AG-08 | NOT RUN | Validar los metadatos elegidos. |
+| ID    | Estado  | Accion pendiente                                                    |
+| ----- | ------- | ------------------------------------------------------------------- |
+| AG-01 | BLOCKED | Crear y revisar el paquete de una skill despues del gate tecnico.   |
+| AG-02 | BLOCKED | Crear y validar el SKILL.md comercial.                              |
+| AG-03 | NOT RUN | Construir y medir el ZIP con lista de archivos permitidos.          |
+| AG-04 | NOT RUN | Evaluar el canal de entrega y su limite.                            |
+| AG-05 | NOT RUN | Inspeccionar el contenido del paquete final.                        |
+| AG-06 | BLOCKED | Generar y probar un script autocontenido en aislamiento.            |
+| AG-07 | NOT RUN | Medir la logica del script; el tamaño es una recomendacion.         |
+| AG-08 | NOT RUN | Validar los metadatos elegidos.                                     |
 | AG-09 | NOT RUN | Verificar unicidad mediante el proceso permitido por la plataforma. |
-| AG-10 | NOT RUN | Verificar el artefacto y su documentacion. |
-| AG-11 | BLOCKED | Completar revisiones reales y requisitos de cobro. |
-| AG-12 | NOT RUN | Revisar originalidad y disponibilidad del nombre. |
+| AG-10 | NOT RUN | Verificar el artefacto y su documentacion.                          |
+| AG-11 | BLOCKED | Completar revisiones reales y requisitos de cobro.                  |
+| AG-12 | NOT RUN | Revisar originalidad y disponibilidad del nombre.                   |
 
 El indicador historico selecciono AG-01, AG-02, AG-03, AG-05, AG-06,
 AG-09 y AG-10: ninguno de los siete se verifico y satisfizo, por falta de un

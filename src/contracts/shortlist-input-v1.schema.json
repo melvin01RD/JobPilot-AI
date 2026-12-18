@@ -1,55 +1,249 @@
-﻿{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "urn:jobpilot:qa-shortlist:input:1",
-  "title": "JobPilot QA shortlist input v1",
+  "title": "JobPilot QA shortlist request v1",
+  "description": "Global request validation; validate individual jobs separately against definitions.job. Runtime also applies semantic, UTF-16 and byte limits.",
   "type": "object",
   "required": ["jobs"],
-  "anyOf": [
-    { "required": ["keywords"] },
-    {
-      "required": ["profile"],
-      "properties": { "profile": { "required": ["targetTitles"] } }
-    }
-  ],
+  "additionalProperties": true,
   "properties": {
-    "jobs": { "type": "array", "maxItems": 500, "items": { "type": "object" } },
-    "keywords": { "$ref": "#/$defs/terms" },
-    "skills": { "$ref": "#/$defs/skills" },
-    "titles": { "$ref": "#/$defs/terms" },
-    "exclude": { "$ref": "#/$defs/terms" },
-    "locations": { "$ref": "#/$defs/terms" },
+    "jobs": { "type": "array", "maxItems": 500 },
+    "keywords": {
+      "anyOf": [{ "$ref": "#/definitions/terms" }, { "type": "null" }]
+    },
+    "skills": {
+      "anyOf": [{ "$ref": "#/definitions/skills" }, { "type": "null" }]
+    },
+    "titles": {
+      "anyOf": [{ "$ref": "#/definitions/terms" }, { "type": "null" }]
+    },
+    "exclude": {
+      "anyOf": [{ "$ref": "#/definitions/terms" }, { "type": "null" }]
+    },
+    "locations": {
+      "anyOf": [{ "$ref": "#/definitions/terms" }, { "type": "null" }]
+    },
     "modalities": {
-      "type": "array",
-      "maxItems": 50,
-      "items": { "enum": ["remote", "hybrid", "onsite", "unknown"] }
+      "anyOf": [{ "$ref": "#/definitions/modalities" }, { "type": "null" }]
     },
     "remoteOnly": { "type": "boolean" },
-    "limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "applied": {
+      "anyOf": [{ "$ref": "#/definitions/history" }, { "type": "null" }]
+    },
+    "processedKeys": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "type": "string", "maxLength": 4096, "pattern": "\\S" }
+        }
+      ]
+    },
+    "eligibility": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/eligibility" }
+    },
+    "limit": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "integer", "minimum": 1, "maximum": 50 }
+      ]
+    },
     "profile": {
-      "type": "object",
-      "properties": {
-        "confirmedSkills": { "$ref": "#/$defs/skills" },
-        "targetSkills": { "$ref": "#/$defs/skills" },
-        "targetTitles": { "$ref": "#/$defs/terms" },
-        "countryOfWork": { "type": "string", "maxLength": 160 },
-        "locationPreferences": { "$ref": "#/$defs/terms" },
-        "workModalities": { "$ref": "#/$defs/terms" },
-        "languages": { "$ref": "#/$defs/skills" },
-        "seniority": { "type": "string", "maxLength": 160 },
-        "outputLanguage": { "type": "string", "maxLength": 160 }
-      }
+      "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/profile" }]
     }
   },
-  "$defs": {
+  "allOf": [
+    {
+      "if": {
+        "required": ["keywords"],
+        "properties": { "keywords": { "type": "array" } }
+      },
+      "then": { "properties": { "keywords": { "minItems": 1 } } },
+      "else": {
+        "required": ["profile"],
+        "properties": {
+          "profile": {
+            "type": "object",
+            "required": ["targetTitles"],
+            "properties": {
+              "targetTitles": { "type": "array", "minItems": 1, "maxItems": 50 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "locations": { "type": "array" } },
+        "required": ["locations"]
+      },
+      "else": {
+        "properties": {
+          "profile": {
+            "properties": { "locationPreferences": { "maxItems": 50 } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "exclude": { "type": "array" } },
+        "required": ["exclude"]
+      },
+      "else": {
+        "properties": {
+          "profile": { "properties": { "exclusions": { "maxItems": 50 } } }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "modalities": { "type": "array" } },
+        "required": ["modalities"]
+      },
+      "else": {
+        "properties": {
+          "profile": { "properties": { "workModalities": { "maxItems": 50 } } }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["remoteOnly"],
+        "properties": { "remoteOnly": { "const": true } }
+      },
+      "then": {
+        "if": {
+          "required": ["modalities"],
+          "properties": { "modalities": { "type": "array" } }
+        },
+        "then": {
+          "properties": {
+            "modalities": { "$ref": "#/definitions/remoteCompatible" }
+          }
+        },
+        "else": {
+          "properties": {
+            "profile": {
+              "properties": {
+                "workModalities": { "$ref": "#/definitions/remoteCompatible" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "remoteCompatible": {
+      "anyOf": [{ "maxItems": 0 }, { "contains": { "const": "remote" } }]
+    },
+    "term": { "type": "string", "maxLength": 160, "pattern": "\\S" },
     "terms": {
       "type": "array",
       "maxItems": 50,
-      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+      "items": { "$ref": "#/definitions/term" }
     },
     "skills": {
       "type": "array",
       "maxItems": 200,
-      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+      "items": { "$ref": "#/definitions/term" }
+    },
+    "mode": { "enum": ["remote", "hybrid", "onsite", "unknown"] },
+    "eligibility": { "enum": ["eligible", "restricted", "unknown"] },
+    "modalities": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "#/definitions/mode" }
+    },
+    "historyEntry": {
+      "anyOf": [
+        { "type": "string", "pattern": "\\S" },
+        {
+          "type": "object",
+          "required": ["source", "jobId"],
+          "properties": {
+            "source": { "type": "string", "pattern": "\\S" },
+            "jobId": {
+              "anyOf": [
+                { "type": "string", "pattern": "\\S" },
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "history": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/definitions/historyEntry" }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "confirmedSkills": { "$ref": "#/definitions/skills" },
+        "targetSkills": { "$ref": "#/definitions/skills" },
+        "targetTitles": { "$ref": "#/definitions/skills" },
+        "locationPreferences": { "$ref": "#/definitions/skills" },
+        "workModalities": {
+          "type": "array",
+          "maxItems": 200,
+          "items": { "$ref": "#/definitions/mode" }
+        },
+        "languages": { "$ref": "#/definitions/skills" },
+        "exclusions": { "$ref": "#/definitions/skills" },
+        "applicationHistory": { "$ref": "#/definitions/history" },
+        "countryOfWork": { "type": "string", "maxLength": 160 },
+        "seniority": { "type": "string", "maxLength": 160 },
+        "experience": { "type": "string", "maxLength": 160 },
+        "outputLanguage": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "job": {
+      "type": "object",
+      "required": ["title", "company"],
+      "additionalProperties": true,
+      "anyOf": [{ "required": ["url"] }, { "required": ["jobId"] }],
+      "properties": {
+        "title": { "type": "string", "maxLength": 300, "pattern": "\\S" },
+        "company": { "$ref": "#/definitions/term" },
+        "description": { "type": "string", "maxLength": 20000 },
+        "requirements": { "$ref": "#/definitions/terms" },
+        "location": { "type": "string", "maxLength": 10000, "pattern": "\\S" },
+        "mode": {
+          "anyOf": [{ "$ref": "#/definitions/mode" }, { "type": "null" }]
+        },
+        "eligibility": {
+          "anyOf": [{ "$ref": "#/definitions/eligibility" }, { "type": "null" }]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^[hH][tT][tT][pP][sS]:"
+        },
+        "source": {
+          "anyOf": [{ "$ref": "#/definitions/term" }, { "type": "null" }]
+        },
+        "jobId": {
+          "anyOf": [
+            { "$ref": "#/definitions/term" },
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          ]
+        }
+      }
     }
   }
 }
